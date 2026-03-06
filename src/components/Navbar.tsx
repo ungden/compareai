@@ -1,6 +1,10 @@
+'use client';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
     <nav className="glass-header sticky-nav">
       <div className="container nav-container">
@@ -9,11 +13,11 @@ export default function Navbar() {
           <span className="logo-text text-gradient">Compare<span className="text-primary-var">AI</span></span>
         </Link>
         <div className="nav-links">
-          <Link href="/" className="nav-link active">Leaderboard</Link>
-          <Link href="/models" className="nav-link">Models</Link>
-          <Link href="/api" className="nav-link">API Providers</Link>
-          <Link href="/trends" className="nav-link">AI Trends</Link>
-          <Link href="/methodology" className="nav-link">About</Link>
+          <Link href="/" className={`nav-link ${pathname === '/' ? 'active' : ''}`}>Leaderboard</Link>
+          <Link href="/models" className={`nav-link ${pathname.startsWith('/models') ? 'active' : ''}`}>Models</Link>
+          <Link href="/providers" className={`nav-link ${pathname.startsWith('/providers') ? 'active' : ''}`}>API Providers</Link>
+          <Link href="/trends" className={`nav-link ${pathname.startsWith('/trends') ? 'active' : ''}`}>AI Trends</Link>
+          <Link href="/about" className={`nav-link ${pathname.startsWith('/about') ? 'active' : ''}`}>About</Link>
         </div>
         <div className="nav-actions">
           <button className="btn-primary glass-panel hover-glow">
